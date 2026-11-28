@@ -13,7 +13,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&family=Syne:wght@600;700;800&display=swap" rel="stylesheet">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Emanuel Torres Linares","jobTitle":"Diseñador Gráfico & Productor Audiovisual","email":"emanueltorreslinares@gmail.com","address":{"@type":"PostalAddress","addressLocality":"Bogotá","addressCountry":"CO"},"sameAs":["https://instagram.com/emanuel.studio.etl"]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Emanuel Torres Linares","jobTitle":"Diseñador Gráfico & Productor Audiovisual","email":"emanueltorreslinares@gmail.com","address":{"@type":"PostalAddress","addressLocality":"Bogotá","addressCountry":"CO"},"sameAs":["https://instagram.com/emanuel_studio.etl"]}</script>
 <style>
 :root{--bk:#0A0A0A;--cc:#141414;--wh:#fff;--ln:1px solid rgba(255,255,255,.15);--g:rgba(255,255,255,.6);--pad:clamp(20px,4vw,64px)}
 *{box-sizing:border-box;margin:0;padding:0}
@@ -47,12 +47,22 @@ nav{position:fixed;top:0;width:100%;z-index:80;display:flex;justify-content:spac
 .burger{display:none;background:none;border:0;color:#fff;font:600 14px Inter}
 @media(max-width:820px){.burger{display:block}.links{position:fixed;inset:60px 0 auto;flex-direction:column;align-items:flex-start;padding:28px var(--pad);background:var(--bk);border-bottom:var(--ln);transform:translateY(-130%);transition:transform .4s}.links.open{transform:none}}
 /* hero */
-.hero{min-height:100svh;display:grid;grid-template-columns:1fr;align-content:end;padding:140px var(--pad) 56px;position:relative}
-.hero h1{font-size:clamp(44px,10.5vw,170px);max-width:14ch}
-.hero h1 span{display:block;overflow:hidden}.hero h1 span b{display:block;font-weight:inherit;transform:translateY(105%);animation:up 1s cubic-bezier(.2,.8,.2,1) forwards}
+.hero{min-height:100svh;display:grid;grid-template-columns:1fr;align-content:end;padding:110px var(--pad) 40px;position:relative}
+.hero-photo{position:absolute;right:var(--pad);top:130px;width:min(30vw,420px);height:min(30vw,420px);opacity:0;animation:fade 1.4s .3s forwards}
+.hero-photo::before{content:"";position:absolute;inset:-9%;border-radius:50%;border:1px solid rgba(255,255,255,.18)}
+.hero-photo::after{content:"";position:absolute;inset:-26%;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.16) 0%,rgba(255,255,255,.05) 38%,transparent 66%);z-index:-1}
+.hp{position:absolute;inset:0;border-radius:50%;overflow:hidden;background:#000;box-shadow:0 0 0 1px rgba(255,255,255,.25)}
+.hp img{width:100%;height:100%;object-fit:cover;object-position:50% 22%;filter:grayscale(1) contrast(1.08)}
+.hp::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(10,10,10,.85) 100%)}
+@keyframes fade{to{opacity:1}}
+.hero h1,.hero-bottom{position:relative;z-index:2}
+@media(max-width:820px){.hero-photo{width:62vw;height:62vw;top:92px;right:-6vw;animation-name:fade5}@keyframes fade5{to{opacity:.5}}}
+.pat img.lg{width:min(62%,320px);height:auto;opacity:.95;position:absolute;left:50%;top:50%;transform:translate(-50%,-50%)}
+.hero h1{font-size:clamp(34px,min(7.4vw,13.5vh),130px);line-height:1}
+.hero h1 span{display:block;overflow:hidden;padding:.06em 0}.hero h1 span b{display:block;font-weight:inherit;transform:translateY(105%);animation:up 1s cubic-bezier(.2,.8,.2,1) forwards}
 .hero h1 span:nth-child(2) b{animation-delay:.12s;color:transparent;-webkit-text-stroke:1.5px #fff}.hero h1 span:nth-child(3) b{animation-delay:.24s}
 @keyframes up{to{transform:none}}
-.hero-bottom{display:grid;grid-template-columns:1fr 1fr;gap:32px;margin-top:56px;padding-top:28px;border-top:var(--ln);align-items:end}
+.hero-bottom{display:grid;grid-template-columns:1fr 1fr;gap:32px;margin-top:clamp(24px,5vh,56px);padding-top:24px;border-top:var(--ln);align-items:end}
 .hero p{max-width:46ch;color:var(--g);font-size:18px}
 .cta{display:flex;gap:14px;flex-wrap:wrap;justify-content:flex-end}
 @media(max-width:820px){.hero-bottom{grid-template-columns:1fr}.cta{justify-content:flex-start}}
@@ -70,11 +80,12 @@ section{padding:clamp(80px,12vw,160px) var(--pad)}
 /* grid */
 .grid{display:grid;grid-template-columns:repeat(12,1fr);gap:16px}
 .card{grid-column:span 4;border:var(--ln);background:var(--bk);display:flex;flex-direction:column;transition:opacity .45s,transform .45s;text-align:left;color:inherit;font:inherit;padding:0}
-.card:nth-child(5n+1){grid-column:span 7}.card:nth-child(5n+2){grid-column:span 5}
+.card:nth-child(1),.card:nth-child(2),.card:nth-child(9),.card:nth-child(10){grid-column:span 6}
 .card.hide{opacity:0;transform:scale(.96);pointer-events:none;position:absolute;visibility:hidden}
-.ph{aspect-ratio:16/9;overflow:hidden;position:relative;background:#1a1a1a}
-.ph img{width:100%;height:100%;object-fit:cover;filter:grayscale(1);transition:transform .8s,filter .5s}
-.card:hover .ph img{transform:scale(1.05);filter:none}
+.ph{overflow:hidden;position:relative;background:#1a1a1a;width:100%}
+.ph::before{content:"";display:block;padding-top:75%}
+.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .8s}
+.card:hover .ph img{transform:scale(1.04)}
 .pat{position:absolute;inset:0;display:grid;place-items:center;font:800 clamp(40px,7vw,96px) Syne;color:rgba(255,255,255,.07);background:repeating-linear-gradient(135deg,#111 0 14px,#181818 14px 28px);transition:transform .8s}
 .card:hover .pat{transform:scale(1.05)}
 .meta{padding:22px;display:grid;gap:8px;border-top:var(--ln)}
@@ -88,7 +99,9 @@ section{padding:clamp(80px,12vw,160px) var(--pad)}
 #modal.open .mbox{transform:none}
 .mmedia{background:#111;min-height:340px;position:relative}
 .mmedia .ph{aspect-ratio:auto;height:100%;min-height:340px}
-.mmedia .ph img{filter:none;object-fit:contain;background:#111}
+
+.vwrap{display:flex;flex-direction:column;height:100%;min-height:340px}.vbox{flex:1;min-height:340px;background:#000}.vbox iframe,.vbox video{width:100%;height:100%;min-height:340px;border:0}.vg{width:100%;font:700 11px Syne;letter-spacing:.06em;text-transform:uppercase;color:rgba(255,255,255,.55);margin-top:6px}.vtabs{display:flex;gap:8px;padding:12px;background:#111;flex-wrap:wrap}
+.play{position:absolute;bottom:12px;right:12px;z-index:2;background:#fff;color:#000;font:700 11px Syne;padding:6px 10px;letter-spacing:.05em}
 .mmedia video,.mmedia iframe{width:100%;height:100%;border:0;min-height:340px}
 .mbody{padding:clamp(24px,4vw,48px);display:grid;gap:18px;align-content:start}
 .mbody h3{font-size:clamp(28px,3.4vw,48px)}.mbody ul{list-style:none;border-top:1px solid #0A0A0A22}
@@ -113,35 +126,126 @@ section{padding:clamp(80px,12vw,160px) var(--pad)}
 .pil h3{font-size:26px;margin-bottom:12px}.pil p{font-size:15px;color:#444}
 @media(max-width:820px){.pil{grid-template-columns:1fr}.pil div,.pil div:first-child{border-right:0;border-bottom:1px solid #0A0A0A33;padding:24px 0}}
 /* footer */
-footer{display:grid;grid-template-columns:1fr 120px;border-top:var(--ln);background:var(--bk)}
+footer{display:grid;grid-template-columns:1fr minmax(120px,32vw);border-top:var(--ln);background:var(--bk)}
 .fc{padding:clamp(60px,10vw,140px) var(--pad)}
 .fc h2{font-size:clamp(34px,7vw,110px);margin-bottom:56px;max-width:12ch}
 .row{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;padding:22px 0;border-top:var(--ln);font-size:clamp(16px,2vw,24px)}
-.row:last-of-type{border-bottom:var(--ln)}
+.row:last-child{border-bottom:var(--ln)}
 .row a.l:hover{opacity:.6}
 .stripes{background:repeating-linear-gradient(90deg,#fff 0 10px,#0A0A0A 10px 20px)}
+.rl{transition:opacity .9s,transform .9s,background .3s,color .3s,padding .3s}
+.rl:hover{background:#fff;color:#000;padding-left:18px;padding-right:18px}
+.rl i{font-style:normal;display:inline-block;opacity:0;margin-left:6px;transition:opacity .3s,transform .3s}
+.rl:hover i{opacity:1;transform:translate(3px,-3px)}
+.row a.l{position:relative}.row a.l:hover{opacity:.6}
 .copy{padding:24px var(--pad);font-size:12px;color:rgba(255,255,255,.4);grid-column:1/-1;border-top:var(--ln)}
 @media(max-width:600px){footer{grid-template-columns:1fr 44px}}
 #toast{position:fixed;bottom:28px;left:50%;transform:translate(-50%,40px);background:#fff;color:#000;padding:14px 26px;font:500 14px Inter;opacity:0;transition:.4s;z-index:300}
 #toast.show{opacity:1;transform:translate(-50%,0)}
 @media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}html{scroll-behavior:auto}.hero h1 span b{transform:none}}
+
+.num{font:700 12px Syne;color:rgba(255,255,255,.4);letter-spacing:.1em}
+.meta .top{display:flex;justify-content:space-between;align-items:center}
+.pat b{font-size:clamp(60px,9vw,120px);color:rgba(255,255,255,.14)}
+.about{display:grid;grid-template-columns:.8fr 1.4fr;gap:clamp(32px,6vw,96px);align-items:center}
+.circle{aspect-ratio:1;border-radius:50%;overflow:hidden;background:#000;max-width:460px;width:100%;border:var(--ln)}
+.circle img{width:100%;height:100%;object-fit:cover}
+.about h2{font-size:clamp(40px,7vw,100px);margin-bottom:28px}
+.about p{color:var(--g);font-size:17px;max-width:60ch;margin-bottom:16px}.about p b{color:#fff;font-weight:500}
+.stats{display:flex;gap:clamp(20px,4vw,56px);flex-wrap:wrap;margin-top:32px;padding-top:24px;border-top:var(--ln)}
+.stats div{font:800 clamp(32px,4.4vw,56px) Syne}.stats small{display:block;font:300 13px Inter;color:var(--g);margin-top:4px}
+@media(max-width:820px){.about{grid-template-columns:1fr}.circle{max-width:300px}}
+.mmedia{background:#0d0d0d;display:flex;flex-direction:column;min-height:0}
+.sg{position:relative;flex:1;display:flex;min-height:0}.sg .stage{flex:1;width:100%}
+.nv{position:absolute;top:50%;transform:translateY(-50%);z-index:6;width:48px;height:48px;border-radius:50%;border:1px solid rgba(255,255,255,.5);background:rgba(0,0,0,.55);color:#fff;font:400 28px/1 Inter,sans-serif;padding-bottom:4px;transition:.25s;backdrop-filter:blur(4px)}.nv:hover{background:#fff;color:#000}.nv[hidden]{display:none}.pv{left:12px}.nx{right:12px}
+.stage{flex:1;min-height:360px;display:grid;place-items:center;background:#000;position:relative}
+.stage img{max-width:100%;max-height:62vh;object-fit:contain}
+.stage iframe,.stage video{width:100%;height:100%;min-height:360px;border:0}
+.cap{padding:10px 16px;font-size:13px;color:rgba(255,255,255,.6);border-top:var(--ln);min-height:40px}
+.thumbs{display:flex;flex-wrap:wrap;gap:8px;padding:12px;background:#111;border-top:var(--ln)}
+.th{width:64px;height:64px;padding:0;border:2px solid transparent;background:#000;opacity:.55;transition:.25s}
+.th img{width:100%;height:100%;object-fit:cover}.th.on,.th:hover{opacity:1;border-color:#fff}
+.vc{background:none;border:1px solid rgba(255,255,255,.3);color:#fff;padding:9px 16px;font:500 13px Inter;transition:.25s}
+.vc:hover,.vc.on{background:#fff;color:#000}
+.vg{width:100%;font:700 11px Syne;letter-spacing:.06em;text-transform:uppercase;color:rgba(255,255,255,.55);margin-top:6px}
+.mbody .btn.go{border-color:#0A0A0A}
+.fc2{position:relative}
+.fp{width:min(300px,70%);aspect-ratio:1;border-radius:50%;overflow:hidden;position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);border:6px solid #0A0A0A;background:#000}
+.fp img{width:100%;height:100%;object-fit:cover}
+@media(max-width:600px){.fp{width:40px;display:none}}
+
+/* ===== ESTUDIO / VISUALIZERS ===== */
+.studio{background:#000;position:relative;overflow:hidden;padding:clamp(70px,9vw,130px) 0 clamp(70px,9vw,130px)}
+.studio::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 60% 40% at 75% 30%,rgba(255,255,255,.09),transparent 70%);pointer-events:none}
+.tick{display:flex;overflow:hidden;white-space:nowrap;border-block:var(--ln);padding:14px 0;margin-bottom:clamp(48px,7vw,100px)}
+.tk{display:flex;flex-shrink:0;min-width:100%;gap:40px;padding-right:40px;animation:tk 32s linear infinite;font:800 clamp(38px,6.4vw,92px)/1 Syne,sans-serif;text-transform:uppercase;letter-spacing:-.03em;color:transparent;-webkit-text-stroke:1px rgba(255,255,255,.6)}
+.tk span:nth-child(even){color:#fff;-webkit-text-stroke:0}
+@keyframes tk{to{transform:translateX(-100%)}}
+.sw{padding:0 var(--pad)}
+.sh2{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;margin-bottom:40px}
+.sh2 h2{font-size:clamp(44px,9vw,140px)}
+.sh2 p{color:var(--g);max-width:34ch;font-size:15px}
+.sh2 p b{color:#fff;font-weight:500}
+.vgrid{display:grid;grid-template-columns:1.9fr 1fr;gap:20px;align-items:stretch}
+.vstage{position:relative;overflow:hidden;background:#111;border:var(--ln);width:100%}
+.vstage::before{content:"";display:block;padding-top:56.25%}
+.vstage>*{position:absolute}
+.vt{inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.2s,filter .6s,opacity .4s}
+.vstage:hover .vt{transform:scale(1.04);filter:contrast(1.12) saturate(1.25)}
+.vsc{inset:0;background:repeating-linear-gradient(0deg,rgba(0,0,0,.18) 0 1px,transparent 1px 3px);pointer-events:none;mix-blend-mode:multiply}
+.vgrad{inset:0;background:linear-gradient(180deg,rgba(0,0,0,.35),transparent 30%,transparent 45%,rgba(0,0,0,.88));pointer-events:none}
+.vplay{left:50%;top:50%;width:clamp(64px,9vw,112px);height:clamp(64px,9vw,112px);transform:translate(-50%,-50%);border-radius:50%;border:1px solid #fff;background:rgba(0,0,0,.35);backdrop-filter:blur(6px);color:#fff;font-size:clamp(20px,3vw,34px);transition:.35s;padding-left:.12em}
+.vstage:hover .vplay{background:#fff;color:#000;transform:translate(-50%,-50%) scale(1.1)}
+.vcap{left:clamp(16px,2.4vw,32px);bottom:clamp(14px,2.2vw,28px);right:16px;pointer-events:none}
+.vcap small{font:700 11px Syne;letter-spacing:.14em;color:rgba(255,255,255,.7)}
+.vcap h3{font-size:clamp(20px,3.2vw,44px);line-height:1;margin:8px 0 6px}
+.vcap em{font-style:normal;font-size:13px;color:rgba(255,255,255,.7)}
+.vstage:hover .vcap h3{animation:gl .5s steps(2) 1}
+@keyframes gl{0%{text-shadow:3px 0 #ff1744,-3px 0 #00e5ff}50%{text-shadow:-3px 0 #ff1744,3px 0 #00e5ff;transform:translateX(2px)}100%{text-shadow:none}}
+.vstage iframe{inset:0;width:100%;height:100%;border:0;z-index:5}
+.vstage.playing .vt,.vstage.playing .vsc,.vstage.playing .vgrad,.vstage.playing .vplay,.vstage.playing .vcap{display:none}
+.tracks{display:flex;flex-direction:column;border-top:var(--ln)}
+.tr{display:grid;grid-template-columns:44px 1fr;gap:6px 12px;align-items:center;text-align:left;background:none;border:0;border-bottom:var(--ln);color:#fff;padding:20px 14px 20px 0;flex:1;opacity:.5;transition:.3s;position:relative;font:inherit}
+.tr:hover,.tr.on{opacity:1}
+.tr::before{content:"";position:absolute;left:0;bottom:-1px;height:2px;width:0;background:#fff;transition:width .5s}
+.tr.on::before{width:100%}
+.tr b{font:800 22px Syne;grid-row:span 2;color:rgba(255,255,255,.45)}.tr.on b{color:#fff}
+.tr span{font:700 clamp(15px,1.5vw,19px)/1.15 Syne;text-transform:uppercase;letter-spacing:-.01em}
+.tr em{font-style:normal;font-size:12px;color:var(--g)}
+.cred{margin-top:28px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:13px;color:var(--g);border-top:var(--ln);padding-top:18px}
+.cred b{color:#fff;font-weight:500}
+.vyt{color:#fff;border-bottom:1px solid rgba(255,255,255,.5);transition:.25s}.vyt:hover{border-color:#fff;opacity:.7}
+.pu{display:flex;align-items:center;gap:clamp(16px,3vw,36px);margin-top:28px;padding:clamp(16px,2.4vw,28px);border:var(--ln);transition:.4s;flex-wrap:wrap}
+.pl{width:clamp(64px,8vw,92px);aspect-ratio:1;display:grid;place-items:center;border:1px solid rgba(255,255,255,.4);font:800 clamp(36px,5vw,58px) Syne;line-height:1;transition:.4s}
+.pt{flex:1;min-width:220px;display:grid;gap:4px}
+.pt small{font:700 11px Syne;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.55)}
+.pt b{font:800 clamp(24px,3.4vw,44px) Syne;text-transform:uppercase;letter-spacing:-.03em;line-height:1}
+.pt em{font-style:normal;font-size:13px;color:var(--g)}
+.pu:hover{background:#fff;color:#000}.pu:hover .pl{border-color:#000}.pu:hover small,.pu:hover em{color:#444}.pu:hover .btn{border-color:#000;color:#000}.pu:hover .btn::before{display:none}
+.disc{display:grid;grid-template-columns:repeat(5,1fr);margin-top:clamp(56px,8vw,110px);border-top:var(--ln)}
+.disc div{padding:26px 18px 30px 0;border-right:var(--ln);padding-left:18px;transition:.35s}
+.disc div:first-child{padding-left:0}.disc div:last-child{border-right:0}
+.disc b{display:block;font:700 12px Syne;color:rgba(255,255,255,.4);letter-spacing:.12em;margin-bottom:46px}
+.disc h3{font-size:clamp(18px,2vw,28px)}
+.disc div:hover{background:#fff;color:#000}.disc div:hover b{color:#000}
+@media(max-width:900px){.vgrid{grid-template-columns:1fr}.tr{padding:16px 0}.disc{grid-template-columns:1fr 1fr}.disc div,.disc div:first-child{border-bottom:var(--ln);padding:20px 12px 24px 0}.disc b{margin-bottom:24px}}
 </style>
 </head>
 <body>
 <div id="bar"></div>
 <div id="cur"><span>VER PROYECTO</span></div>
-
 <nav aria-label="Principal">
   <a href="#inicio" class="logo">ETL — EMANUEL TORRES</a>
   <button class="burger" aria-expanded="false" aria-controls="lk">Menú</button>
   <div class="links" id="lk">
-    <a href="#proyectos">Proyectos</a><a href="#habilidades">Habilidades</a><a href="#enfoque">Enfoque</a><a href="#contacto">Contacto</a>
+    <a href="#estudio">Estudio</a><a href="#proyectos">Proyectos</a><a href="#habilidades">Habilidades</a><a href="#enfoque">Enfoque</a><a href="#contacto">Contacto</a>
     <a href="#contacto" class="btn sm mag">Hablemos <i>→</i></a>
   </div>
 </nav>
-
 <main id="inicio">
 <header class="hero">
+  <!-- FOTO DE PORTADA: assets/emanuel-portada.jpg (quita "filter:grayscale(1)" en .hero-photo img si la quieres a color) -->
+  <div class="hero-photo"><div class="hp"><img src="assets/emanuel-portada.jpg" alt="Emanuel Torres Linares"></div></div>
   <h1><span><b>Diseñador</b></span><span><b>Gráfico &amp;</b></span><span><b>Productor Audiovisual</b></span></h1>
   <div class="hero-bottom">
     <p>Identidad de marca, diseño UI/UX, motion graphics 2D/3D y producción visual con integración de IA. Bogotá, Colombia.</p>
@@ -153,8 +257,54 @@ footer{display:grid;grid-template-columns:1fr 120px;border-top:var(--ln);backgro
   </div>
 </header>
 
+<section id="estudio" class="studio" aria-labelledby="t-est">
+  <div class="tick" aria-hidden="true">
+    <div class="tk"><span>Videoclips</span><span>✦</span><span>Edición de color</span><span>✦</span><span>Postproducción</span><span>✦</span><span>Grabación</span><span>✦</span><span>3D</span><span>✦</span></div>
+    <div class="tk"><span>Videoclips</span><span>✦</span><span>Edición de color</span><span>✦</span><span>Postproducción</span><span>✦</span><span>Grabación</span><span>✦</span><span>3D</span><span>✦</span></div>
+  </div>
+  <div class="sw">
+    <div class="sh2 rv"><h2 id="t-est">Visualizers</h2><p>Música electrónica hecha imagen. Visualizers de techno para <b>RÜTOK</b>, producidos junto a <b>Proyecto Ü</b>.</p></div>
+    <div class="vgrid rv">
+      <div class="vstage" id="vstage" data-cur="PLAY">
+        <img class="vt" id="vt" alt="" src="">
+        <div class="vsc"></div><div class="vgrad"></div>
+        <button class="vplay" id="vplay" aria-label="Reproducir visualizer">▶</button>
+        <div class="vcap"><small id="vn"></small><h3 id="vtt"></h3><em id="va"></em></div>
+      </div>
+      <div class="tracks" id="tracks"></div>
+    </div>
+    <div class="cred"><span>Dirección visual y producción: <b>Emanuel Torres</b> × <b>Proyecto Ü</b></span><span>Para <b>RÜTOK</b> · Techno / Trance</span><a id="vyt" class="vyt" href="#" target="_blank" rel="noopener">Ver en YouTube ↗</a></div>
+    <a class="pu rv" href="https://instagram.com/proyectou.co" target="_blank" rel="noopener" aria-label="Proyecto Ü en Instagram">
+      <span class="pl" aria-hidden="true">Ü</span>
+      <span class="pt"><small>Productora audiovisual · Bogotá</small><b>Proyecto Ü</b><em>Beatmaking · Mixing · Mastering · Videoclips · Branding para artistas</em></span>
+      <span class="btn sm">@proyectou.co <i>↗</i></span>
+    </a>
+    <div class="disc rv">
+      <div><b>01</b><h3>Videoclips &amp; visualizers</h3></div>
+      <div><b>02</b><h3>Edición de color</h3></div>
+      <div><b>03</b><h3>Postproducción</h3></div>
+      <div><b>04</b><h3>Grabación</h3></div>
+      <div><b>05</b><h3>3D &amp; motion</h3></div>
+    </div>
+  </div>
+</section>
+
+<section id="sobre-mi" class="alt" aria-labelledby="t-about">
+  <div class="about">
+    <div class="circle rv"><img src="assets/about.jpg" alt="Emanuel Torres Linares" loading="lazy"></div>
+    <div class="rv">
+      <h2 id="t-about">Soy<br>Emanuel</h2>
+      <p>Soy estudiante de Diseño Gráfico en la Universidad Areandina, con 22 años y una pasión por crear diseños que no solo se ven bien, sino que cuentan <b>historias con estrategia y concepto</b>.</p>
+      <p>Mi enfoque combina lo creativo, lo tecnológico y lo estético, explorando el diseño, la comunicación y el lenguaje visual y audiovisual para conectar <b>ideas y emociones</b> de manera impactante.</p>
+      <p>Hoy integro la <b>inteligencia artificial</b> como una herramienta clave dentro de mis procesos, potenciando la creatividad, agilizando la producción y ampliando las posibilidades visuales en cada proyecto.</p>
+      <p>¿Mi meta? <b>Diseñar con propósito</b>, transformando cada proyecto en una experiencia única que <b>genere resultados</b> y deje huella.</p>
+      <div class="stats"><div>+50<small>clientes atendidos</small></div><div>95%<small>de satisfacción</small></div><div>+30%<small>de interacción en redes</small></div></div>
+    </div>
+  </div>
+</section>
+
 <section id="proyectos" aria-labelledby="t-proy">
-  <div class="sh rv"><h2 id="t-proy">Proyectos</h2><p>Selección de trabajo 2024 – 2026. Haz clic en cada pieza para ver el detalle.</p></div>
+  <div class="sh rv"><h2 id="t-proy">Proyectos</h2><p>Selección de trabajo 2024 – 2026. Haz clic en cada proyecto para ver las piezas y los videos.</p></div>
   <div class="filters rv" role="group" aria-label="Filtrar proyectos">
     <button class="f on" data-f="all">Todos</button>
     <button class="f" data-f="brand">Branding &amp; Editorial</button>
@@ -169,20 +319,16 @@ footer{display:grid;grid-template-columns:1fr 120px;border-top:var(--ln);backgro
   <div class="sh rv"><h2 id="t-hab">Habilidades &amp; Stack</h2><p>Herramientas con las que diseño, animo y produzco.</p></div>
   <div class="skills">
     <div id="sk"></div>
-    <figure class="portrait rv">
-      <!-- REEMPLAZAR CON: assets/emanuel-bn.jpg (foto de perfil en blanco y negro, vertical 4:5) -->
-      <div class="pat">ETL</div>
-      <figcaption class="sr">Fotografía de Emanuel Torres Linares</figcaption>
-    </figure>
+    <figure class="circle rv"><img src="assets/skills.jpg" alt="Emanuel Torres Linares" loading="lazy"></figure>
   </div>
 </section>
 
 <section id="enfoque" class="light" aria-labelledby="t-enf">
-  <div class="sh rv"><h2 id="t-enf">Enfoque</h2><p>Diseño que se ve limpio y se mueve con intención.</p></div>
+  <div class="sh rv"><h2 id="t-enf">Enfoque</h2><p>El diseño no solo comunica, conecta; no solo decora, transforma.</p></div>
   <div class="pil rv">
-    <div><h3>Marca primero</h3><p>Cada pieza parte de una identidad clara: logotipo, sistema visual y tono coherentes en impreso, web y video.</p></div>
-    <div><h3>Movimiento con sentido</h3><p>Motion 2D/3D y producción audiovisual que explican la marca, no solo la decoran.</p></div>
-    <div><h3>IA como herramienta</h3><p>Integro IA en campañas y producción para iterar más rápido, manteniendo el criterio creativo humano.</p></div>
+    <div><h3>Marca primero</h3><p>Creo identidades visuales y logotipos que representan la esencia de cada marca, en impreso, web y video.</p></div>
+    <div><h3>Movimiento con sentido</h3><p>Animaciones y motion graphics que dan vida a conceptos visuales y los hacen dinámicos.</p></div>
+    <div><h3>IA como herramienta</h3><p>Combino inteligencia artificial, diseño, edición y narrativa para generar contenido atractivo.</p></div>
   </div>
 </section>
 </main>
@@ -190,105 +336,132 @@ footer{display:grid;grid-template-columns:1fr 120px;border-top:var(--ln);backgro
 <footer id="contacto">
   <div class="fc">
     <h2 class="rv">Contacta conmigo por aquí:</h2>
-    <div class="row rv"><span>emanueltorreslinares@gmail.com</span><button class="btn sm mag" id="copy">Copiar correo <i>→</i></button></div>
-    <div class="row rv"><a class="l" href="https://wa.me/573505747056" target="_blank" rel="noopener">WhatsApp</a><span>+57 350-574-70-56</span></div>
-    <div class="row rv"><a class="l" href="https://instagram.com/emanuel.studio.etl" target="_blank" rel="noopener">Instagram</a><span>@emanuel.studio.etl</span></div>
+    <div class="row rv"><a class="l" href="mailto:emanueltorreslinares@gmail.com">emanueltorreslinares@gmail.com</a><button class="btn sm mag" id="copy">Copiar correo <i>→</i></button></div>
+    <a class="row rv rl" href="https://wa.me/573505747056" target="_blank" rel="noopener" aria-label="WhatsApp +57 350-574-70-56"><span>WhatsApp</span><span>+57 350-574-70-56 <i>↗</i></span></a>
+    <a class="row rv rl" href="https://instagram.com/emanuel_studio.etl" target="_blank" rel="noopener" aria-label="Instagram @emanuel_studio.etl"><span>Instagram</span><span>@emanuel_studio.etl <i>↗</i></span></a>
   </div>
-  <div class="stripes" aria-hidden="true"></div>
+  <div class="stripes fc2" aria-hidden="true"><div class="fp"><img src="assets/contact.jpg" alt=""></div></div>
   <p class="copy">© 2026 Emanuel Torres Linares — Bogotá, Colombia</p>
 </footer>
 
 <div id="modal" role="dialog" aria-modal="true" aria-labelledby="m-t">
   <div class="mwrap"><button class="x" aria-label="Cerrar">✕</button>
-    <div class="mbox"><div class="mmedia" id="m-media"></div>
+    <div class="mbox"><div class="mmedia"><div class="sg"><div class="stage" id="stage"></div><button class="nv pv" aria-label="Anterior" hidden>‹</button><button class="nv nx" aria-label="Siguiente" hidden>›</button></div><div class="cap" id="cap"></div><div class="thumbs" id="thumbs"></div></div>
       <div class="mbody"><small id="m-c"></small><h3 id="m-t"></h3><p id="m-d"></p><ul id="m-l"></ul><div id="m-b"></div></div>
     </div></div>
 </div>
 <div id="toast" role="status" aria-live="polite"></div>
-
 <script>
-/* ============================================================
-   PROYECTOS — para cambiar imágenes/videos edita solo estos campos:
-   img:   ruta de la imagen de portada  (carpeta /assets)
-   video: ruta de MP4 o URL embed (YouTube/Vimeo) para el modal
-   gallery: lista de imágenes extra (opcional)
-   ============================================================ */
+/* ===== EDITA AQUÍ: proyectos. pcs = [archivo sin extensión en /assets, descripción]. vids = links de video ===== */
+const L=i=>'https://drive.google.com/file/d/'+i+'/view';
+const G1='Campañas Audiovisuales con IA (Wellness Marketing Lab)',G2='Identidad en Movimiento & Branding';
 const P=[
-{id:'gold-rose',cat:['brand','print'],t:'Gold Rose',sub:'Creación de Marca & Identidad Visual',ctx:'Agencia Goup Costa Rica · Experiencia 2026',d:'Packaging de lujo, papelería y sistema visual completo para una marca de alta gama.',items:['Packaging de lujo','Papelería corporativa','Sistema visual y manual de marca'],
- img:'assets/gold-rose.png',video:'' /* assets/gold-rose.mp4 */,btn:'Ver caso de estudio'},
-{id:'lunara',cat:['av','brand'],t:'Lunara Skin',sub:'Diseño & Animación de Logotipo 3D',ctx:'Experiencia 2026',d:'Modelado 3D, renders metálicos y animación de logotipo para una marca de cuidado de la piel.',items:['Modelado 3D en Blender','Renders metálicos','Animación de logotipo'],
- img:'assets/lunara-skin.png',video:'' /* REEMPLAZAR CON: assets/lunara-logo.mp4 */,btn:'Ver animación de logo'},
-{id:'serenecare',cat:['ui'],t:'SereneCare',sub:'Diseño UI/UX & Plataforma Digital',ctx:'Caso de estudio · Prototipo Figma',d:'App de salud y bienestar: arquitectura de interfaz, flujos y pruebas de usabilidad.',items:['Arquitectura de la información','Prototipo en Figma','Usabilidad'],
- img:'assets/serenecare.png',video:'' /* URL embed del prototipo Figma */,btn:'Ver caso de estudio'},
-{id:'urban',cat:['ui'],t:'Urban Colombia',sub:'Diseño Web & Estrategia Digital',ctx:'Caso de estudio · Prototipo Figma',d:'Plataforma web responsive con estrategia de conversión.',items:['Diseño responsive','Estrategia de conversión','Prototipo en Figma'],
- img:'' /* REEMPLAZAR CON: assets/urban-colombia.jpg */,video:'',btn:'Ver caso de estudio'},
-{id:'audiovisual',cat:['av','brand'],t:'Producción Audiovisual & IA',sub:'Contenido Comercial, Motion Graphics & Identidad de Marca',ctx:'Agencia Goup Costa Rica · Proyectos 2025',d:'Producción de contenido comercial con motion graphics e integración de IA.',items:['Campañas Audiovisuales con IA (Wellness Marketing Lab)','Identidad en Movimiento & Branding'],
- img:'' /* REEMPLAZAR CON: assets/audiovisual-ia.jpg */,video:'' /* REEMPLAZAR CON: assets/reel.mp4 */,btn:'Ver reel'},
-{id:'social',cat:['brand'],t:'Social Media & Content Design',sub:'Diseño Editorial, Contenido & Estrategia',ctx:'Agencia Goup Costa Rica · Proyectos 2025',d:'Grilla de piezas para redes sociales y dirección creativa.',items:['Diseño editorial para redes','Estrategia de contenido','Dirección creativa'],
- img:'assets/social-media.png',video:'',btn:'Ver piezas'},
-{id:'girlys',cat:['brand'],t:'Girlys Sin Filtros',sub:'Identidad de Marca & Ecosistema Digital',ctx:'Experiencia 2025',d:'Branding de podcast, contenido viral (+20% de interacción) y optimización de perfiles.',items:['Branding de podcast','+20% de interacción','Optimización de perfiles'],
- img:'assets/girlys.png',video:'',btn:'Ver caso de estudio'},
-{id:'dunamis',cat:['print'],t:'Dunamis',sub:'Diseños Impresos & Stickers',ctx:'Agencia Goup Costa Rica · Proyectos 2025',d:'Sistema de stickers, gráfica urbana e impresión.',items:['Sistema de stickers','Gráfica urbana','Preprensa e impresión'],
- img:'assets/dunamis.png',video:'',btn:'Ver piezas'},
-{id:'mas',cat:['print','brand'],t:'Más Publicidad Bogotá',sub:'Producción BTL, Merchandising & Gran Formato',ctx:'Experiencia 2024',d:'Logotipos, piezas publicitarias en gran formato, branding corporativo y campañas BTL.',items:['Gran formato','Branding corporativo','Campañas BTL y merchandising'],
- img:'assets/mas-publicidad.png',video:'',btn:'Ver piezas'}
+{cat:['brand','print'],t:'Gold Rose',sub:'Creación de Marca & Identidad Visual',ctx:'Agencia Goup Costa Rica · Experiencia 2026',d:'Packaging de lujo, papelería y sistema visual para una marca de joyería.',items:['Packaging de lujo','Papelería corporativa','Sistema visual'],cov:'gold-rose-cover',pcs:[['gold-rose-1','Identidad y packaging'],['gold-rose-2','Campaña de marca']]},
+{cat:['brand'],t:'HGS',sub:'',ctx:'',d:'',items:[],cov:'hgs-cover',pcs:[['hgs-1','Propuesta 1'],['hgs-2','Propuesta 2'],['hgs-3','Propuesta 3']]},
+{cat:['av','brand'],t:'Lunara Skin',sub:'Diseño & Animación de Logotipo 3D',ctx:'Experiencia 2026',d:'Modelado 3D, renders metálicos y animación de logotipo para una marca de cuidado de la piel.',items:['Modelado 3D','Renders metálicos','Animación de logotipo'],cov:'lunara-cover',pcs:[['lunara-1','Renders 3D metálicos'],['lunara-2','Logotipo — versiones']],vids:[{t:'Ver animación de logo',u:L('1yiA8EBmZYRadkKVmOcHJac7C77ZJUt8Y')}]},
+{cat:['ui'],t:'SereneCare',sub:'Diseño UX/UI & Plataforma Digital',ctx:'Caso de estudio · Prototipo Figma',d:'Dominio Figma como el entorno clave para conectar el diseño conceptual con la interactividad digital, creando interfaces UX/UI que equilibran estética de alta gama y funcionalidad.',items:['Arquitectura de interfaz','Prototipo en Figma','Usabilidad'],cov:'serene-cover',pcs:[['serene-1','App de salud y bienestar']]},
+{cat:['ui'],t:'Urban Colombia',sub:'Diseño Web & Estrategia Digital',ctx:'Caso de estudio · Prototipo Figma',d:'Plataforma web responsive con estrategia de conversión.',items:['Diseño responsive','Estrategia de conversión','Prototipo en Figma'],cov:'urban-cover',pcs:[['urban-1','Inicio'],['urban-2','Proyectos'],['urban-3','Detalle de proyecto'],['urban-4','Contacto']]},
+{cat:['av'],t:'Producción Audiovisual & IA',sub:'Contenido Comercial, Motion Graphics & Identidad de Marca',ctx:'Agencia Goup Costa Rica · Proyectos 2025',d:'Producción audiovisual que combina inteligencia artificial, diseño, edición y narrativa; animaciones y motion graphics que dan vida a las marcas.',items:['Campañas audiovisuales con IA','Animación de logotipos','Motion graphics'],logo:1,pcs:[],
+ vids:[
+ /* FALTAN: Influencer IA 1 y 2, y Seduskin Latinoamérica. Agrega: {g:G1,t:'Influencer IA · 1',u:L('ID_DEL_ARCHIVO')} */
+ {g:G1,t:'Influencer IA · 3 WML',u:L('1gtuhfem8-P9mOHWSaqrwfz-KbBmTHPsi')},
+ {g:G1,t:'Influencer IA · 4 WML',u:L('14Pj9Jeo1Ex6o4iQ8gR6fXniUSaVxFxNU')},
+ {g:G1,t:'Influencer IA · 5 WML',u:L('1Gh1c3UY3mcPkVIe6wCEB10RqvkpPQ0V6')},
+ {g:G2,t:'Presentación Seduskin Costa Rica',u:L('1U3UXsulI9Llcg7fSFVbhU9xiIUMw56yW')},
+ {g:G2,t:'Animación Logo Global Skin',u:L('1-FZtH_uLHnUEybROv5OuZhMkid9K5Ep4')},
+ {g:G2,t:'Animación Logo Aloba',u:L('1F86S5IvdhP17HjLvy1KWJRJQKsZtsYdI')},
+ {g:G2,t:'Video Promocional Home Play TV',u:L('1nCd30klvlYAjWeD9Of4ItcK2Ziu8sR9Z')}]},
+{cat:['brand'],t:'Social Media & Content Design',sub:'Identidad Visual, Contenido Editorial & Estrategia Comercial',ctx:'Agencia Goup Costa Rica · Proyectos 2025',d:'Dirección creativa. Identidades visuales impactantes y publicaciones y material gráfico para redes sociales, con una comunicación efectiva y visualmente llamativa.',items:['Dirección creativa','Diseño de publicaciones','Estrategia de contenido'],cov:'social-cover',pcs:[['social-1','Umau Cacao'],['social-2','Hotel Boutique Palacete']]},
+{cat:['brand'],t:'Girlys Sin Filtros',sub:'Identidad de Marca & Ecosistema Digital',ctx:'Experiencia 2025',d:'Branding de podcast y contenido visual para redes sociales, con un aumento del 30% en la interacción de las publicaciones, en colaboración con equipos de marketing.',items:['Branding de podcast','+30% de interacción','Optimización de perfiles'],cov:'girlys-cover',pcs:[['girlys-1','Logotipo'],['girlys-3','Interfaz de podcast'],['girlys-2','Merchandising'],['girlys-4','Creación de historias destacadas'],['girlys-5','Optimización de perfiles']]},
+{cat:['print'],t:'Dunamis',sub:'Diseños Impresos & Stickers',ctx:'Agencia Goup Costa Rica · Proyectos 2025',d:'Sistema de stickers, gráfica urbana e impresión.',items:['Sistema de stickers','Gráfica urbana','Preprensa e impresión'],cov:'dunamis-cover',pcs:[['dunamis-1','Stickers'],['dunamis-2','Logotipo'],['dunamis-3','Isotipo'],['dunamis-4','Pliego de stickers — Illusions']]},
+{cat:['print','brand'],t:'Más Publicidad Bogotá',sub:'Diseños Impresos & Producción Publicitaria',ctx:'Creatividad e Imaginación Bogotá · Experiencia 2024',d:'Producción BTL y merchandising: más de 50 clientes con 95% de satisfacción, diseños optimizados para plotter en gran formato y campañas BTL y digitales con branding integrado.',items:['Logotipos personalizados','Gran formato','Campañas BTL','Merchandising'],cov:'mas-cover',pcs:[1,2,3,4,5,6].map(n=>['mas-'+n,'Producción '+n])}
 ];
-const S=[['DaVinci Resolve',90],['Adobe Illustrator',90],['Blender',85],['Figma',85],['Adobe Photoshop',85],['After Effects',80],['CapCut',80],['Canva',80]];
+const S=[['DaVinci Resolve',90],['Adobe Illustrator',100],['Blender',90],['Figma',80],['Adobe Photoshop',90],['Canva',100],['CapCut',100],['After Effects',90]];
 const $=(s,c=document)=>c.querySelector(s),$$=(s,c=document)=>[...c.querySelectorAll(s)];
-const cover=p=>p.img?`<img src="${p.img}" alt="${p.t} — ${p.sub}" loading="lazy">`:`<div class="pat" aria-hidden="true">${p.t.split(' ').map(w=>w[0]).join('').slice(0,3)}</div>`;
+const items=p=>[...p.pcs.map(([f,c])=>({k:'i',src:'assets/'+f+'.jpg',t:c})),...(p.vids||[]).filter(v=>v.u).map(v=>({k:'v',...v}))];
+const cover=p=>p.logo?`<div class="pat" aria-hidden="true"><img class="lg" src="assets/logo-etl-blanco.svg" alt=""></div>`:p.cov?`<img src="assets/${p.cov}.jpg" alt="${p.t}" loading="lazy">`:`<div class="pat" aria-hidden="true"><b>${p.glyph||p.t[0]}</b></div>`;
+function player(u,t){u=u.trim();let m;
+  if(m=u.match(/(?:youtube\.com\/(?:watch\?v=|shorts\/|embed\/)|youtu\.be\/)([\w-]{11})/))u='https://www.youtube.com/embed/'+m[1]+'?rel=0';
+  else if(m=u.match(/vimeo\.com\/(?:video\/)?(\d+)/))u='https://player.vimeo.com/video/'+m[1];
+  else if(m=u.match(/drive\.google\.com\/file\/d\/([\w-]+)/))u='https://drive.google.com/file/d/'+m[1]+'/preview';
+  else if(/\.(mp4|webm|mov)(\?|$)/i.test(u))return `<video src="${u}" controls playsinline autoplay></video>`;
+  return `<iframe src="${u}" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen title="${t}"></iframe>`}
 
-/* grid */
-$('#grid').innerHTML=P.map((p,i)=>`<button class="card rv" data-i="${i}" data-cat="${p.cat.join(' ')}" aria-label="Abrir ${p.t}"><div class="ph">${cover(p)}</div><div class="meta"><h3>${p.t}</h3><em>${p.sub}</em><small>${p.ctx}</small></div></button>`).join('');
+$('#grid').innerHTML=P.map((p,i)=>`<button class="card rv" data-i="${i}" data-cat="${p.cat.join(' ')}" aria-label="Abrir ${p.t}"><div class="ph">${cover(p)}${(p.vids||[]).some(v=>v.u)?'<span class="play">▶ VIDEO</span>':''}</div><div class="meta"><div class="top"><span class="num">${String(i+1).padStart(2,'0')}</span></div><h3>${p.t}</h3>${p.sub?`<em>${p.sub}</em>`:''}${p.ctx?`<small>${p.ctx}</small>`:''}</div></button>`).join('');
 $('#sk').innerHTML=S.map(([n,v])=>`<div class="sk rv"><div><span>${n}</span><span>${v}%</span></div><div class="track"><div class="fill" data-w="${v}"></div></div></div>`).join('');
 
-/* reveal */
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');$$('.fill',e.target).forEach(f=>f.style.width=f.dataset.w+'%');io.unobserve(e.target)}}),{threshold:.12});
 $$('.rv').forEach(el=>io.observe(el));
 
-/* filtros */
 $$('.f').forEach(b=>b.onclick=()=>{
   $$('.f').forEach(x=>x.classList.remove('on'));b.classList.add('on');
   $$('.card').forEach(c=>{const ok=b.dataset.f==='all'||c.dataset.cat.split(' ').includes(b.dataset.f);
     if(ok){c.classList.remove('hide');requestAnimationFrame(()=>c.style.opacity=1)}else{c.style.opacity=0;setTimeout(()=>c.classList.add('hide'),350)}});
 });
 
-/* modal */
-const M=$('#modal');let last;
-function media(p){
-  if(p.video){
-    if(/^https?:/.test(p.video))return `<iframe src="${p.video}" allowfullscreen title="${p.t}"></iframe>`;
-    return `<video src="${p.video}" controls playsinline></video>`;
-  }
-  return `<div class="ph">${cover(p)}</div>`; /* Sin video: muestra la portada. Agrega más imágenes aquí si quieres una galería. */
-}
-function open(i){const p=P[i];last=document.activeElement;
-  $('#m-media').innerHTML=media(p);$('#m-c').textContent=p.ctx;$('#m-t').textContent=p.t;
-  $('#m-d').textContent=p.sub+'. '+p.d;$('#m-l').innerHTML=p.items.map(x=>`<li>${x}</li>`).join('');
-  $('#m-b').innerHTML=`<a href="#contacto" class="btn" data-close>${p.btn==='Ver reel'||p.btn==='Ver animación de logo'?'Hablemos de tu proyecto':'Quiero algo así'} <i>→</i></a>`;
+const M=$('#modal');let last,cur=0,list=[];
+let cn=0;
+function step(d){if(list.length>1)show((cn+d+list.length)%list.length)}
+function show(n){const it=list[n];if(!it)return;cn=n;
+  $('#stage').innerHTML=it.k==='i'?`<img src="${it.src}" alt="${it.t}">`:player(it.u,it.t);
+  $('#cap').textContent=(it.t||'')+(list.length>1?'   ·   '+(n+1)+' / '+list.length:'');
+  $$('#thumbs [data-n]').forEach(b=>b.classList.toggle('on',+b.dataset.n===n))}
+function openProject(i){const p=P[i];last=document.activeElement;cur=i;list=items(p);
+  $('#m-c').textContent=p.ctx;$('#m-t').textContent=p.t;$('#m-d').textContent=[p.sub,p.d].filter(Boolean).join('. ');
+  $('#m-l').innerHTML=p.items.map(x=>`<li>${x}</li>`).join('');
+  let h='',g='';list.forEach((it,n)=>{
+    if(it.k==='i'){if(list.length>1)h+=`<button class="th" data-n="${n}" aria-label="${it.t}"><img src="${it.src}" alt=""></button>`}
+    else{if(it.g&&it.g!==g){g=it.g;h+=`<div class="vg">${g}</div>`}h+=`<button class="vc" data-n="${n}">▶ ${it.t}</button>`}});
+  $$('.nv').forEach(b=>b.hidden=list.length<2);$('#thumbs').innerHTML=h;$('#thumbs').style.display=h?'':'none';
+  $('#m-b').innerHTML='<a href="#contacto" class="btn go" data-close>Hablemos de tu proyecto <i>→</i></a>';
+  if(!list.length)$('#stage').innerHTML=`<div class="pat" style="position:relative;width:100%;height:100%;min-height:360px">${p.logo?'<img class="lg" src="assets/logo-etl-blanco.svg" alt="">':'<b>'+p.t[0]+'</b>'}</div>`;else show(0);
   M.classList.add('open');document.body.style.overflow='hidden';$('.x').focus()}
-function close(){M.classList.remove('open');document.body.style.overflow='';$('#m-media').innerHTML='';last&&last.focus()}
-$('#grid').onclick=e=>{const c=e.target.closest('.card');if(c)open(+c.dataset.i)};
-M.onclick=e=>{if(e.target===M||e.target.closest('.x')||e.target.closest('[data-close]'))close()};
-addEventListener('keydown',e=>{if(e.key==='Escape'&&M.classList.contains('open'))close()});
+function close(){M.classList.remove('open');document.body.style.overflow='';$('#stage').innerHTML='';last&&last.focus()}
+$('#grid').onclick=e=>{const c=e.target.closest('.card');if(c)openProject(+c.dataset.i)};
+M.onclick=e=>{const nb=e.target.closest('.nv');if(nb){step(nb.classList.contains('pv')?-1:1);return}const tb=e.target.closest('[data-n]');if(tb){show(+tb.dataset.n);return}
+  if(e.target===M||e.target.closest('.x')||e.target.closest('[data-close]'))close()};
+addEventListener('keydown',e=>{if(!M.classList.contains('open'))return;
+  if(e.key==='Escape')close();else if(e.key==='ArrowLeft'){e.preventDefault();step(-1)}else if(e.key==='ArrowRight'){e.preventDefault();step(1)}});
+let tx=null;const sgE=$('.sg');sgE.addEventListener('touchstart',e=>{tx=e.touches[0].clientX},{passive:true});
+sgE.addEventListener('touchend',e=>{if(tx==null)return;const d=e.changedTouches[0].clientX-tx;if(Math.abs(d)>50)step(d<0?1:-1);tx=null});
 
-/* progreso + nav móvil */
 const bar=$('#bar');addEventListener('scroll',()=>{bar.style.width=scrollY/(document.documentElement.scrollHeight-innerHeight)*100+'%'},{passive:true});
 const bg=$('.burger'),lk=$('#lk');bg.onclick=()=>bg.setAttribute('aria-expanded',lk.classList.toggle('open'));
 $$('.links a').forEach(a=>a.addEventListener('click',()=>{lk.classList.remove('open');bg.setAttribute('aria-expanded',false)}));
 
-/* cursor + magnéticos */
-const cur=$('#cur');let mx=0,my=0,cx=0,cy=0;
+const cur_=$('#cur');let mx=0,my=0,cx=0,cy=0;
 if(matchMedia('(hover:hover)').matches){
   addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY});
-  (function loop(){cx+=(mx-cx)*.2;cy+=(my-cy)*.2;cur.style.left=cx+'px';cur.style.top=cy+'px';requestAnimationFrame(loop)})();
+  (function loop(){cx+=(mx-cx)*.2;cy+=(my-cy)*.2;cur_.style.left=cx+'px';cur_.style.top=cy+'px';requestAnimationFrame(loop)})();
   document.addEventListener('mouseover',e=>{
-    cur.classList.toggle('big',!!e.target.closest('.card'));
-    cur.classList.toggle('sm',!!e.target.closest('a,button')&&!e.target.closest('.card'));
+    const t=e.target.closest('.card,.vstage:not(.playing)');
+    cur_.classList.toggle('big',!!t);if(t)cur_.firstChild.textContent=t.dataset.cur||'VER PROYECTO';
+    cur_.classList.toggle('sm',!t&&!!e.target.closest('a,button'));
   });
   $$('.mag').forEach(b=>{b.addEventListener('mousemove',e=>{const r=b.getBoundingClientRect();b.style.transform=`translate(${(e.clientX-r.left-r.width/2)*.2}px,${(e.clientY-r.top-r.height/2)*.3}px)`});b.addEventListener('mouseleave',()=>b.style.transform='')});
 }
 
-/* copiar correo + toast */
+/* ===== EDITA AQUÍ: visualizers (id = lo que va después de v= en el link de YouTube) ===== */
+const V=[
+{id:'eGHPyp6_jMY',t:'Purga',a:'Rütok [002] · Visualizer'},
+{id:'oKO8V2Co7ds',t:'Ilario Alicante — Vacaciones en Chile',a:'Rütok Bootleg'},
+{id:'9KH3NC_jEjk',t:'Catarsis',a:'Rütok · Trance Edit'},
+{id:'iZzhgEG7y6k',t:'Smilla — Play Worakls',a:'Rütok Bootleg'},
+{id:'rbWoFjjcXnE',t:'Oxia — Domino',a:'Rütok Bootleg'}];
+let vi=0;const vs=$('#vstage');
+$('#tracks').innerHTML=V.map((v,i)=>`<button class="tr" data-i="${i}"><b>0${i+1}</b><span>${v.t}</span><em>${v.a}</em></button>`).join('');
+function vset(i,play){vi=i;const v=V[i],im=$('#vt');
+  vs.classList.remove('playing');$$('iframe',vs).forEach(f=>f.remove());
+  im.onerror=()=>{im.onerror=null;im.src='https://i.ytimg.com/vi/'+v.id+'/hqdefault.jpg'};
+  im.src='https://i.ytimg.com/vi/'+v.id+'/maxresdefault.jpg';im.alt=v.t+' — '+v.a;
+  $('#vn').textContent='0'+(i+1)+' / 0'+V.length;$('#vtt').textContent=v.t;$('#va').textContent=v.a;
+  $$('.tr').forEach(b=>b.classList.toggle('on',+b.dataset.i===i));
+  $('#vyt').href='https://www.youtube.com/watch?v='+v.id;
+  if(play&&location.protocol==='file:'){window.open('https://www.youtube.com/watch?v='+v.id,'_blank','noopener');return}
+  if(play){const f=document.createElement('iframe');f.referrerPolicy='strict-origin-when-cross-origin';f.src='https://www.youtube-nocookie.com/embed/'+v.id+'?autoplay=1&rel=0&modestbranding=1&playsinline=1';f.allow='autoplay; fullscreen; picture-in-picture';f.allowFullscreen=true;f.title=v.t;vs.append(f);vs.classList.add('playing')}}
+vs.onclick=e=>{if(!vs.classList.contains('playing'))vset(vi,true)};
+$('#tracks').onclick=e=>{const b=e.target.closest('.tr');if(b)vset(+b.dataset.i,vs.classList.contains('playing'))};
+vset(0,false);
 function toast(t){const o=$('#toast');o.textContent=t;o.classList.add('show');setTimeout(()=>o.classList.remove('show'),2400)}
 $('#copy').onclick=async()=>{const m='emanueltorreslinares@gmail.com';
   try{await navigator.clipboard.writeText(m)}catch{const t=document.createElement('textarea');t.value=m;document.body.append(t);t.select();document.execCommand('copy');t.remove()}
